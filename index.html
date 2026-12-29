@@ -85,6 +85,30 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--warm-a),var(--wa
 .ca img{border-radius:16px;width:100%;height:auto;display:block;margin-top:6px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .ca .go{font-weight:600;font-size:16px}
 .ca:hover .go{text-decoration:underline}
+/* PSFan.gr: the one full-width moment on the page. A lit shelf where the boxes slide out from behind the logo; its floor breaks into the logo's own cut lines. */
+@font-face{font-family:"PSFan Head";src:url(img/psfan/head.woff2) format("woff2");font-weight:850;font-display:swap}
+html{overflow-x:clip}
+.ps{--cyan:#3fd8ff;--blue:#2b5bff;--violet:#6a2bff;--pink:#ff2e88;--w:min(100vw,1180px);
+  position:relative;margin-inline:calc(50% - 50vw);background:#070b2e;color:#dfe6ff;padding-block:clamp(48px,7vw,88px) clamp(48px,6vw,72px)}
+.ps-stage{position:relative;height:calc(var(--w)*.375);isolation:isolate;overflow:hidden;margin-bottom:clamp(32px,4.5vw,56px)}
+.ps-stage::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(42% 78% at 26% 100%,rgba(43,91,255,.62),transparent),radial-gradient(42% 78% at 74% 100%,rgba(255,46,136,.5),transparent)}
+.ps-stage::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan) 18%,var(--blue) 40%,var(--violet) 60%,var(--pink) 82%,transparent)}
+.ps-box{position:absolute;left:50%;bottom:0;height:calc(var(--w)*var(--h));width:auto;aspect-ratio:420/526;max-width:none;
+  transform:translateX(calc(-50% + var(--w)*var(--x)));transition:transform 1.1s cubic-bezier(.16,1,.3,1) var(--d,0s),filter .9s ease var(--d,0s)}
+.ps-logo{position:absolute;left:50%;bottom:calc(var(--w)*.022);width:calc(var(--w)*.325);height:auto;aspect-ratio:1;transform:translateX(-50%);filter:drop-shadow(0 0 40px rgba(4,6,29,.9))}
+.ps.wait .ps-box{transform:translateX(-50%) scale(.86);filter:brightness(.25)}
+.ps-text{width:min(600px,100% - 48px);margin-inline:auto;display:flex;flex-direction:column;gap:16px}
+.ps h2{margin:0;font-family:"PSFan Head",var(--font);font-weight:850;font-size:clamp(32px,5.6vw,50px);line-height:1.03;letter-spacing:-.022em;color:#fff;text-wrap:balance}
+.ps p{margin:0;font-size:17px;line-height:1.55;color:#aab3e0;max-width:32em}
+.ps p b{color:#fff;font-weight:600}
+.ps-go{align-self:flex-start;margin-top:6px;min-height:46px;display:inline-flex;align-items:center;padding:10px 22px;border-radius:12px;font-weight:600;font-size:16px;color:#fff;text-decoration:none;background:linear-gradient(100deg,var(--violet),#d9247f);transition:filter .2s}
+.ps-go:hover{filter:brightness(1.18)}
+.ps :focus-visible{outline-color:var(--cyan)}
+.ps-cut{position:absolute;inset:100% 0 auto;height:44px;margin-top:-1px;background:linear-gradient(90deg,#070b2e,#1b2a8f 30%,#5a23c9 62%,#d9247f);
+  -webkit-mask:linear-gradient(#000 0 9px,transparent 9px 13px,#000 13px 20px,transparent 20px 25px,#000 25px 30px,transparent 30px 36px,#000 36px 39px,transparent 39px 43px,#000 43px);mask:linear-gradient(#000 0 9px,transparent 9px 13px,#000 13px 20px,transparent 20px 25px,#000 25px 30px,transparent 30px 36px,#000 36px 39px,transparent 39px 43px,#000 43px)}
+.ps + *{margin-top:44px}
+@media (max-width:640px){.ps{--w:150vw}.ps-stage{height:calc(var(--w)*.37)}}
+@media (prefers-reduced-motion: reduce){.ps-box{transition:none}}
 .cv h3{margin:14px 0 4px;font-size:19px;font-weight:600;letter-spacing:-.015em}
 .tl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
 .tl li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
@@ -134,6 +158,24 @@ footer{max-width:600px;margin:clamp(56px,10vh,110px) auto 0;font-size:12px;color
     <span class="go">Visit Cartoon Academy ›</span>
   </a>
 
+  <section class="ps" id="psfan" aria-labelledby="l-ps">
+    <div class="ps-stage">
+      <img class="ps-box" style="--x:-0.405;--h:0.27;--d:.16s" src="img/psfan/crash-bandicoot.webp" alt="" width="420" height="526" loading="lazy" decoding="async">
+      <img class="ps-box" style="--x:0.405;--h:0.27;--d:.16s" src="img/psfan/bloodborne.webp" alt="" width="420" height="526" loading="lazy" decoding="async">
+      <img class="ps-box" style="--x:-0.29;--h:0.31;--d:.08s" src="img/psfan/the-last-of-us.webp" alt="" width="420" height="526" loading="lazy" decoding="async">
+      <img class="ps-box" style="--x:0.29;--h:0.31;--d:.08s" src="img/psfan/shadow-of-the-colossus.webp" alt="" width="420" height="526" loading="lazy" decoding="async">
+      <img class="ps-box" style="--x:-0.165;--h:0.352;--d:0s" src="img/psfan/re-requiem.webp" alt="" width="420" height="526" loading="lazy" decoding="async">
+      <img class="ps-box" style="--x:0.165;--h:0.352;--d:0s" src="img/psfan/ratchet-and-clank-rift-apart.webp" alt="" width="420" height="526" loading="lazy" decoding="async">
+      <img class="ps-logo" src="img/psfan/logo.svg" alt="PSFan.gr" width="512" height="512" loading="lazy" decoding="async">
+    </div>
+    <div class="ps-text">
+      <h2 id="l-ps">The Greek PlayStation crew is back together.</h2>
+      <p>An independent fan site that brings back the community of the early 2000s, with new articles, reviews and a library of 15,000+ games. <b>I’m its Chief of Product.</b></p>
+      <a class="ps-go" href="https://psfan.gr" target="_blank" rel="noopener">Visit PSFan.gr</a>
+    </div>
+    <div class="ps-cut" aria-hidden="true"></div>
+  </section>
+
   <section class="block" aria-labelledby="l-exp">
     <p class="label" id="l-exp">Expertise</p>
     <p class="skills"><i>Brand &amp; design systems</i><span>·</span> <i>Books &amp; packaging</i><span>·</span> <i>Campaigns &amp; ads</i><span>·</span> <i>Illustration &amp; cartoons</i><span>·</span> <i>Storyboards &amp; animation</i><span>·</span> <i>3D &amp; video</i><span>·</span> <i>Production pipelines</i></p>
@@ -155,6 +197,7 @@ footer{max-width:600px;margin:clamp(56px,10vh,110px) auto 0;font-size:12px;color
     <p class="label" id="l-cv">CV</p>
     <h3>Experience</h3>
     <ol class="tl">
+      <li><span>2026 –</span><p><b>Chief of Product</b> · PSFan.gr<small>The Greek PlayStation community: articles, reviews and a library of 15,000+ games</small></p></li>
       <li><span>2025 –</span><p><b>Founder</b> · CartoonAcademy.gr<small>The first applied arts education platform in Greece</small></p></li>
       <li><span>2020 –</span><p><b>Head of Brand Design</b> · Archvillain Games<small>Brand and design systems for 3D printed miniatures and tabletop adventures. Visual communication for Erevan’s Guide ($1.1M+ on Kickstarter)</small></p></li>
       <li><span>2017 –</span><p><b>Lead Artist</b> · McVictor &amp; Hamilton<small>MANCODE Stories comics, MANCODE Magazine covers (with Kathimerini), the “Olympus” 2D animated TV ad</small></p></li>
@@ -200,6 +243,12 @@ footer{max-width:600px;margin:clamp(56px,10vh,110px) auto 0;font-size:12px;color
     function bad(){var r=document.createRange();r.selectNodeContents(document.getElementById('addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Press ⌘C'}
     try{navigator.clipboard.writeText('dimitris@dimarelos.com').then(ok,bad)}catch(e){bad()}
   });
+})();
+(function(){
+  var s=document.getElementById('psfan');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  s.classList.add('wait');
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){s.classList.remove('wait');o.disconnect()}},{threshold:.6}).observe(s.querySelector('.ps-stage'));
 })();
 </script>
 
